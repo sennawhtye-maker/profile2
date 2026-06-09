@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zi'One</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #0a0a0a;
+    min-height: 100vh;
+  }
+
+  .page-bg {
+    background: #0a0a0a;
+    min-height: 100vh;
+    width: 100%;
+    padding: 0;
+  }
+
+  .profile-wrap {
+    background: #0a0a0a;
+    border: 1px solid #222;
+    font-family: 'Barlow Condensed', sans-serif;
+    color: #ccc;
+    overflow: hidden;
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: none;
+  }
+
+  .profile-wrap.reveal {
+    animation: profileFadeIn 1.6s ease forwards;
+  }
+
+  @keyframes profileFadeIn {
+    0%   { opacity: 0; transform: translateY(18px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .dust-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 1;
+    background: url('https://i.pinimg.com/originals/37/2e/38/372e38a7f08f5a0005f5b950a815c791.gif') center center / cover repeat;
+    animation: dustFade 3.2s ease forwards;
+  }
+
+  @keyframes dustFade {
+    0%   { opacity: 0.85; }
+    60%  { opacity: 0.4; }
+    100% { opacity: 0.1; }
+  }
+
+  .spray-accent {
+    position: absolute;
+    top: -30px; left: -20px;
+    width: 180px; height: 180px;
+    background: radial-gradient(ellipse, rgba(255,80,0,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .spray-accent2 {
+    position: absolute;
+    bottom: 60px; right: -30px;
+    width: 200px; height: 200px;
+    background: radial-gradient(ellipse, rgba(180,0,255,0.10) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-img-wrap {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border-bottom: 2px solid #ff4500;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    filter: contrast(1.1) brightness(0.85) saturate(0.9);
+  }
+
+  .hero-overlay::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(transparent, #0a0a0a);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .name-block {
+    padding: 14px 24px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .alias-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #ff4500;
+    text-transform: uppercase;
+    background: rgba(255,69,0,0.1);
+    border: 1px solid rgba(255,69,0,0.3);
+    padding: 3px 10px;
+    margin-bottom: 6px;
+  }
+
+  .char-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    letter-spacing: 6px;
+    color: #f5f5f5;
+    line-height: 1;
+    text-shadow: 3px 3px 0 #ff4500, 6px 6px 0 rgba(255,69,0,0.2);
+  }
+
+  .divider-line {
+    height: 2px;
+    background: linear-gradient(90deg, #ff4500, rgba(255,69,0,0.2), transparent);
+    margin: 12px 0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stat-cell {
+    padding: 10px 0;
+    border-bottom: 1px solid #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-cell:nth-child(odd) { padding-right: 20px; border-right: 1px solid #1e1e1e; }
+  .stat-cell:nth-child(even) { padding-left: 20px; }
+  .stat-cell:nth-last-child(1),
+  .stat-cell:nth-last-child(2) { border-bottom: none; }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ff4500;
+    text-transform: uppercase;
+  }
+
+  .stat-value {
+    font-size: 17px;
+    font-weight: 600;
+    color: #e8e8e8;
+    letter-spacing: 1px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px 6px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #ff4500;
+    text-transform: uppercase;
+  }
+
+  .section-bar {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #ff4500 0%, rgba(255,69,0,0.15) 100%);
+  }
+
+  .appearance-text {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #aaa;
+    position: relative;
+    z-index: 2;
+    border-left: 3px solid rgba(255,69,0,0.4);
+    margin: 0 24px 24px;
+    padding: 12px 16px;
+    background: rgba(255,69,0,0.03);
+  }
+
+  .scratch-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(255,255,255,0.02);
+    position: absolute;
+    bottom: -10px;
+    right: 10px;
+    letter-spacing: -5px;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1;
+  }
+
+  .tag-row {
+    display: flex;
+    gap: 8px;
+    padding: 0 24px 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid #333;
+    color: #666;
+    background: #111;
+  }
+
+  .tag.hot {
+    border-color: rgba(255,69,0,0.5);
+    color: #ff4500;
+    background: rgba(255,69,0,0.07);
+  }
+
+  /* ── MP3 Player ── */
+  .player-wrap {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 16px 24px 20px;
+    border-top: 1px solid #1e1e1e;
+    background: #0d0d0d;
+  }
+
+  .player-track-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #ff4500;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  .player-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #e0e0e0;
+    margin-bottom: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .player-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .play-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #ff4500;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .play-btn:hover { background: #e03d00; }
+  .play-btn:active { transform: scale(0.95); }
+
+  .play-btn svg {
+    width: 14px; height: 14px;
+    fill: #fff;
+    margin-left: 2px;
+  }
+  .play-btn.playing svg { margin-left: 0; }
+
+  .progress-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    height: 3px;
+    background: #2a2a2a;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: #ff4500;
+    width: 0%;
+    transition: width 0.3s linear;
+    pointer-events: none;
+  }
+
+  .progress-times {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: #555;
+  }
+
+  .volume-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: #555;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+  }
+  .volume-btn:hover { color: #ff4500; }
+  .volume-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .vol-slider {
+    width: 60px;
+    height: 3px;
+    accent-color: #ff4500;
+    cursor: pointer;
+  }
+
+  .bars-viz {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .bar {
+    width: 3px;
+    background: #ff4500;
+    border-radius: 1px;
+    opacity: 0.7;
+    height: 4px;
+    transition: height 0.1s;
+  }
+</style>
+
+<div class="page-bg">
+  <div class="dust-overlay" id="dustOverlay"></div>
+
+  <div class="profile-wrap" id="profileWrap">
+    <div class="spray-accent"></div>
+    <div class="spray-accent2"></div>
+    <div class="scratch-mark">Z1</div>
+
+    <div class="hero-img-wrap hero-overlay">
+      <img class="hero-img" src="https://safebooru.org//samples/4619/sample_4e0016dfad8333e0e6743753beea9bfb9d08405a.jpg?4844287" alt="Zi'one" />
+    </div>
+
+    <div class="name-block">
+      <div class="alias-tag">// lone brawler</div>
+      <div class="char-name">Zi'one</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-cell"><span class="stat-label">Age</span><span class="stat-value">Late Teen</span></div>
+      <div class="stat-cell"><span class="stat-label">Occupation</span><span class="stat-value">Courier</span></div>
+      <div class="stat-cell"><span class="stat-label">Height</span><span class="stat-value">5'5"</span></div>
+      <div class="stat-cell"><span class="stat-label">Weight</span><span class="stat-value">142 lbs</span></div>
+      <div class="stat-cell"><span class="stat-label">Trait</span><span class="stat-value">Prideful</span></div>
+      <div class="stat-cell"><span class="stat-label">Known</span><span class="stat-value">Lonebull</span></div>
+    </div>
+
+    <div class="section-header" style="margin-top:8px;">
+      <span class="section-label">Appearance</span>
+      <div class="section-bar"></div>
+    </div>
+
+    <div class="appearance-text">
+      Before you is a peculiar individual a boyish voice, charming face. Their build reads somewhat athletic, and those who know what to look for can sense a faint hum of magical energy off them. Jet-black hair hangs to the lower back; grey eyes that give away nothing. An eccentric, known to fake emotions with convincing ease. Notorious on these streets for one reason or another.
+    </div>
+
+    <div class="tag-row">
+      <span class="tag hot">grey eyes</span>
+      <span class="tag hot">magical aura</span>
+      <span class="tag">jet black hair</span>
+      <span class="tag">athletic build</span>
+      <span class="tag hot">street rep</span>
+      <span class="tag">eccentric</span>
+    </div>
+
+    <!-- MP3 Player -->
+    <div class="player-wrap">
+      <div class="player-track-label">// now playing</div>
+      <div class="player-title" id="trackTitle">Nightcore - XXXTENTACION - 17 (Album Medley)</div>
+      <div class="player-controls">
+        <button class="play-btn" id="playBtn" aria-label="Play/Pause">
+          <svg id="playIcon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        </button>
+        <div class="progress-area">
+          <div class="progress-bar-wrap" id="progressWrap">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-times">
+            <span id="timeElapsed">0:00</span>
+            <span id="timeDuration">0:00</span>
+          </div>
+        </div>
+        <button class="volume-btn" id="muteBtn" aria-label="Mute">
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"/></svg>
+        </button>
+        <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.05" value="0.7" />
+        <div class="bars-viz" id="barsViz">
+          <div class="bar" id="b1"></div>
+          <div class="bar" id="b2"></div>
+          <div class="bar" id="b3"></div>
+          <div class="bar" id="b4"></div>
+          <div class="bar" id="b5"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<audio id="trackAudio" src="https://files.catbox.moe/vp3fil.mp3" preload="auto"></audio>
+
+<script>
+  const audio = document.getElementById('trackAudio');
+  const playBtn = document.getElementById('playBtn');
+  const playIcon = document.getElementById('playIcon');
+  const progressFill = document.getElementById('progressFill');
+  const progressWrap = document.getElementById('progressWrap');
+  const timeElapsed = document.getElementById('timeElapsed');
+  const timeDuration = document.getElementById('timeDuration');
+  const muteBtn = document.getElementById('muteBtn');
+  const volSlider = document.getElementById('volSlider');
+  const bars = [document.getElementById('b1'),document.getElementById('b2'),document.getElementById('b3'),document.getElementById('b4'),document.getElementById('b5')];
+  const profileWrap = document.getElementById('profileWrap');
+  const dustOverlay = document.getElementById('dustOverlay');
+
+  audio.volume = 0.7;
+
+  // Reveal animation
+  setTimeout(() => {
+    profileWrap.classList.add('reveal');
+  }, 100);
+
+  // Remove dust overlay after animation
+  setTimeout(() => {
+    dustOverlay.style.display = 'none';
+  }, 3400);
+
+  // Autoplay
+  function tryPlay() {
+    audio.play().then(() => {
+      setPlayingState(true);
+    }).catch(() => {});
+  }
+  window.addEventListener('click', function onFirstClick() {
+    tryPlay();
+    window.removeEventListener('click', onFirstClick);
+  }, { once: true });
+  tryPlay();
+
+  function fmt(s) {
+    s = Math.floor(s || 0);
+    return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+  }
+
+  function setPlayingState(playing) {
+    if (playing) {
+      playIcon.innerHTML = '<rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/>';
+      playBtn.classList.add('playing');
+    } else {
+      playIcon.innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+      playBtn.classList.remove('playing');
+    }
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play();
+      setPlayingState(true);
+    } else {
+      audio.pause();
+      setPlayingState(false);
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+    progressFill.style.width = pct.toFixed(1) + '%';
+    timeElapsed.textContent = fmt(audio.currentTime);
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    timeDuration.textContent = fmt(audio.duration);
+  });
+
+  audio.addEventListener('ended', () => {
+    setPlayingState(false);
+    progressFill.style.width = '0%';
+    timeElapsed.textContent = '0:00';
+  });
+
+  progressWrap.addEventListener('click', (e) => {
+    const rect = progressWrap.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    if (audio.duration) audio.currentTime = pct * audio.duration;
+  });
+
+  volSlider.addEventListener('input', () => {
+    audio.volume = parseFloat(volSlider.value);
+    audio.muted = false;
+  });
+
+  muteBtn.addEventListener('click', () => {
+    audio.muted = !audio.muted;
+    muteBtn.style.color = audio.muted ? '#ff4500' : '#555';
+  });
+
+  // Animated bars while playing
+  let barAnimFrame;
+  const barHeights = [4, 10, 7, 14, 5];
+  function animateBars() {
+    if (!audio.paused) {
+      bars.forEach((b, i) => {
+        const h = 3 + Math.random() * 16;
+        b.style.height = h + 'px';
+        b.style.opacity = 0.5 + Math.random() * 0.5;
+      });
+    } else {
+      bars.forEach((b, i) => {
+        b.style.height = barHeights[i] + 'px';
+        b.style.opacity = '0.3';
+      });
+    }
+    barAnimFrame = setTimeout(animateBars, 120);
+  }
+  animateBars();
+</script>
